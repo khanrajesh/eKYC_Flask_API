@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>eKYC Launch Console</title>
+    <link href="{{ url_for('static', filename='styles/launch.css') }}" rel="stylesheet">
+</head>
+<body>
+<div class="page-glow page-glow-1"></div>
+<div class="page-glow page-glow-2"></div>
+
+<main class="shell">
+    <header class="hero panel">
+        <p class="eyebrow">Launch Console</p>
+        <h1>eKYC Flask API Dashboard</h1>
+        <p class="subtitle">Trigger OCR and face-match flows, inspect responses, and verify payloads from one page.</p>
+        <div class="chips">
+            <span class="chip">/aadhaarfacematch</span>
+            <span class="chip">/aadhaarfrontextract</span>
+            <span class="chip">/aadhaarbackextract</span>
+            <span class="chip">/panextract</span>
+            <span class="chip">/aadhaarmasking</span>
+        </div>
+    </header>
+
+    <section class="grid">
+        <div class="request-column">
+            <article class="panel endpoint-panel">
+                <div class="endpoint-header">
+                    <h2>Face Match</h2>
+                    <code>POST /aadhaarfacematch</code>
+                </div>
+                <form data-endpoint="/aadhaarfacematch" data-endpoint-form>
+                    <label>
+                        Image 1
+                        <textarea name="image1" placeholder="URL or base64"></textarea>
+                    </label>
+                    <label>
+                        Image 2
+                        <textarea name="image2" placeholder="URL or base64"></textarea>
+                    </label>
+                    <button type="submit">Run Face Match</button>
+                </form>
+            </article>
+
+            <article class="panel endpoint-panel">
+                <div class="endpoint-header">
+                    <h2>Aadhaar Front OCR</h2>
+                    <code>POST /aadhaarfrontextract</code>
+                </div>
+                <form data-endpoint="/aadhaarfrontextract" data-endpoint-form>
+                    <label>
+                        Front Image
+                        <textarea name="image" placeholder="URL or base64"></textarea>
+                    </label>
+                    <button type="submit">Extract Front Details</button>
+                </form>
+            </article>
+
+            <article class="panel endpoint-panel">
+                <div class="endpoint-header">
+                    <h2>Aadhaar Back OCR</h2>
+                    <code>POST /aadhaarbackextract</code>
+                </div>
+                <form data-endpoint="/aadhaarbackextract" data-endpoint-form>
+                    <label>
+                        Back Image
+                        <textarea name="image" placeholder="URL or base64"></textarea>
+                    </label>
+                    <button type="submit">Extract Back Details</button>
+                </form>
+            </article>
+
+            <article class="panel endpoint-panel">
+                <div class="endpoint-header">
+                    <h2>PAN OCR</h2>
+                    <code>POST /panextract</code>
+                </div>
+                <form data-endpoint="/panextract" data-endpoint-form>
+                    <label>
+                        PAN Image
+                        <textarea name="image" placeholder="URL or base64"></textarea>
+                    </label>
+                    <button type="submit">Extract PAN Details</button>
+                </form>
+            </article>
+
+            <article class="panel endpoint-panel">
+                <div class="endpoint-header">
+                    <h2>Aadhaar Masking</h2>
+                    <code>POST /aadhaarmasking</code>
+                </div>
+                <form data-endpoint="/aadhaarmasking" data-endpoint-form>
+                    <label>
+                        Image URL
+                        <textarea name="imageUrl" placeholder="URL"></textarea>
+                    </label>
+                    <button type="submit">Mask Aadhaar Number</button>
+                </form>
+            </article>
+        </div>
+
+        <aside class="panel response-panel">
+            <div class="response-header">
+                <h2>Response Visualizer</h2>
+                <div class="meta-row">
+                    <span id="statusBadge" class="status-badge idle">Idle</span>
+                    <span id="requestMeta">No request sent yet.</span>
+                </div>
+            </div>
+
+            <div class="preview-wrap">
+                <p class="preview-label">Input Preview</p>
+                <img alt="Image preview" id="inputPreview" class="image-preview hidden">
+                <p id="previewHint" class="preview-hint">Image preview appears when URL or data URI is provided.</p>
+            </div>
+
+            <div class="response-body">
+                <div class="response-title-row">
+                    <p>JSON Response</p>
+                    <button type="button" id="copyResponseBtn" class="secondary-btn">Copy</button>
+                </div>
+                <pre id="responseOutput">{
+  "message": "Submit any endpoint form to see formatted output."
+}</pre>
+            </div>
+
+            <div class="history-wrap">
+                <p>Recent Requests</p>
+                <ul id="historyList">
+                    <li>No requests yet.</li>
+                </ul>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='scripts/launch.js') }}"></script>
+</body>
+</html>
